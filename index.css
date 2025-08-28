@@ -1,0 +1,822 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 0px 25px;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 25px;
+  justify-content: flex-end; /* aligns content to right */
+  gap: 20px;
+}
+
+ a {
+  text-decoration: none;
+  color: #555;
+}
+/* it is an ID, not a class */
+#headercontent {
+  margin-top: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  box-shadow: #ff523b;
+    background: linear-gradient(135deg, #160d35, #530e05); 
+  box-shadow: 0 4px 12px rgba(141, 31, 156, 0.2);
+  margin: 5px;
+  border-radius: 15px;
+}
+
+#content {
+  flex: 1;
+  margin: 25px;
+}
+
+h1 {
+  font-size: 50px;
+  line-height: 50px;
+  margin: 25px 0;
+  padding-left: 25px;
+}
+
+p {
+  line-height: 20px;       /* was 5px which cramped text */
+  padding-left: 25px;
+}
+
+/* NEW: row for both images */
+#images {
+  display: flex;
+  align-items: flex-end;    /* align bottoms nicely; use center if you prefer */
+  gap: 24px;                /* space between Ronaldo & Messi */
+  margin-right: 40px;
+}
+
+/* override your negative margin */
+#images #content2 {
+  width: fit-content;
+  margin: 0;                /* remove the -150px shift that caused overlap */
+}
+
+/* keep images contained and crisp */
+#images img {
+  display: block;
+  max-height: 520px;        /* adjust to taste */
+  width: auto;
+  object-fit: contain;
+}
+
+/* responsive: stack nicely on small screens */
+@media (max-width: 900px) {
+  #headercontent { flex-direction: column; align-items: flex-start; }
+  #images { margin: 20px 0 0; }
+}
+
+
+h1{
+    font-size: 50px;
+    line-height: 50px;
+    margin: 25px 0px; 
+    padding-left: 25px;
+}
+p{
+    line-height: 5px;
+    padding-left: 25px;
+}
+.content2{
+    width: 50px;
+    
+}  
+#content2 {
+  width: fit-content;
+  margin: -150px auto 0; /* moves up by 150px */
+ 
+}
+
+#content2 img {
+  width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(125, 4, 4, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* smooth hover */
+  display: inline-block;
+}
+
+#content2 img:hover {
+  transform: scale(1.1) translateY(-10px); /* zoom + float */
+  box-shadow: 0 8px 20px rgba(125, 4, 4, 0.4); /* deeper shadow */
+  cursor: pointer;
+}
+
+body{
+    font-family: "Inter";
+}
+#content {
+  width: 350px;
+  min-height: 200px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a26bff, #4a6bff); /* gradient background */
+  color: white;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(141, 31, 156, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* smooth transition */
+}
+
+#content:hover {
+  transform: translateY(-10px) scale(1.05); /* lift + slight zoom */
+  box-shadow: 0 12px 24px rgba(141, 31, 156, 0.2); /* deeper shadow */
+  cursor: pointer;
+}
+#content h1 {
+  margin: 0 0 15px 0;   /* bottom margin = 15px */
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1.2;     /* controls vertical spacing */
+}
+
+#content p {
+  font-size: 16px;
+  margin: 0;
+  line-height: 1.5;     /* adds spacing between lines */
+}
+.categ{
+  margin: 60px 0px;
+}
+.cont{
+  max-width: 1080px;
+  margin:auto;
+  padding:0px 25px ;
+  display: flex;
+  flex-wrap: wrap;
+  /* sometimes card can come out of main div to avoid that we use flex wrap */
+  justify-content: space-around;
+  img{
+    flex-basis: 30%;
+    min-width: 250px;
+  }
+}
+/* --- FIX: Featured Products layout & equal image sizes --- */
+.featured{
+  max-width: 1080px;
+  margin: 60px auto;
+  padding: 0 25px;              /* was 0 650px – that collapsed the row */
+}
+
+.featured h2{
+  color:#555;
+  text-align:center;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+/* one straight line of three cards */
+.prod{
+  display: flex;
+  flex-wrap: nowrap;            /* keep on the same line */
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.prod .card{
+  flex: 1 1 0;                  /* three even columns */
+  max-width: 32%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;                   /* remove the huge 55px 150px padding */
+   transition: transform 0.5s;
+}
+
+/* make all product images the same size */
+.prod .card img{
+  width: 100%;
+  height: 260px;                /* uniform height */
+  object-fit: cover;            /* crop to fill without distortion */
+  border-radius: 8px;
+  display: block;
+   transition: transform 0.5s;
+}
+.prod .card img{
+transform: translateY(-5); 
+}
+/* small tidy spacing for text */
+.prod .card .proname{ margin-top: 10px; display: inline-block; }
+.prod .card .price1{  margin-top: 6px;  display: inline-block; }
+
+.prod .card {
+  flex: 1 1 calc(33.333% - 30px); /* 3 per row */
+  max-width: 350px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.5s ease, box-shadow 0.5s ease; /* smooth animation */
+}
+
+.prod .card:hover {
+  transform: translateY(-10px) scale(1.05); /* lift + zoom */
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+.Smarty {
+  margin-top: 80px;
+  background-color: #f0f2f5;
+  padding: 30px 0px;  
+}
+
+.Smarty .watc {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1080px;
+  margin: auto;
+  padding: 0px 25px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.Smarty .smart_watch_imager {
+  flex: 1;  
+  padding: 50px;
+   border-radius: 12px;
+}
+
+.Smarty .banner {
+  flex: 1;  
+  padding: 20px;
+}
+.checkiit{
+    background-color: #FFA500; /* Orange */
+  color: white; /* Text color for contrast */
+  padding: 20px 30px; /* Adjust padding as needed */
+  border: none;
+  border-radius: 5px; /* Rounded corners */
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+.checkiit:hover{
+background-color: #FFA577;
+}
+.testi{
+padding-top: 100px ;
+ .inner{
+  width: 400px; ;
+  margin: auto;
+  display: fllex;
+   align-items: center;
+  justify-content: space-around;
+   flex-wrap: wrap;
+}.card_t{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  padding: 40px 20px 40px ;
+  /* box-shadow: 0 0 20px 0px rgba(0,0,0,0.1); */
+  cursor: pointer;
+    transition: transform 0.5s ease, box-shadow 0.5s ease; /* smooth animation */
+    flex-basis: 30%;
+
+}.testi_cont {
+    font-size: 12px;
+    margin: -40px auto 12px auto;  /* moves the whole box upward */
+    color: #777;
+    line-height: 1.5;
+    word-wrap: break-word;
+    max-width: 80%;
+    text-align: center;
+
+    /* make it look like a box */
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+}
+.companies{
+  margin: 100px auto;
+
+  .inner_comp{
+    display: flex;
+    justify-content: space-around;
+    max-width: 1080px;
+    padding: 50px 100px;
+    margin: auto;
+     background-color: #555;
+     border-radius: 5px;
+     box-shadow:red ;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }.bahu{
+       border-radius: 10px;
+       cursor: pointer;
+       transition: transform 0.5s ease, box-shadow 0.5s ease; 
+      }.bahu:hover{
+        transform: translateY(-10px) scale(1.05); /* lift + zoom */
+        box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        cursor: pointer;
+      }
+}
+
+.footer{
+  background: #222831;
+  color: #eeeeee;
+  font-size:14px ;
+  padding: 60px 0 20px;
+  .inner_footer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-content: center;
+    max-width: 1300px;
+    margin: auto;
+    padding: 0px 25px;
+
+  }.footer_col{
+    min-width: 250px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    background: #412e1a;
+      background: linear-gradient(135deg, #222831, #ff4a4a);
+      border-radius: 10px;
+    }h3{
+    color: #ff523b;
+    margin-bottom: 20px;
+    font-family: 500px;
+  }p{
+    color: #eeeeee;
+  }.footer_col{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 20px;
+  }.img_od{
+    display: flex;
+    justify-content: space-around;
+    box-shadow: #222831;
+    cursor: pointer;
+     transition: transform 0.5s ease, box-shadow 0.5s ease; /* smooth animation */
+     border-radius: 10px;
+    }.img_od:hover{
+        transform: translateY(-10px) scale(1.05); /* lift + zoom */
+        box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        cursor: pointer;
+        border-radius: 10px;
+      }
+}
+body {
+  font-family: "Inter";
+  background: url("grey_hexagons_on_black_background.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Remove semi-transparency from header/footer */
+.header {
+  background-color: #ffffff; /* solid white */
+}
+
+.footer {
+  background: #222831;
+    /* solid dark */
+  width: auto;
+  margin-bottom: 50px;
+  border-radius: 15px;
+  padding: 5px 5px 5px 5px;
+  margin-top: 10px;
+}
+.products_pruchasing{
+  display: flex;
+  flex-direction: column;
+  max-width: 1080px;
+  padding: 0px 25px ;
+  margin: auto;
+.allprod_sections{
+  display: flex;
+  justify-content: space-between;
+  
+}#sel{
+  border: 1px solid #ff523b;
+  padding:  5px;
+  outline: none;
+  border-radius: 5px;
+   background: linear-gradient(135deg, #222831, #ff4a4a);
+  margin: 5px;
+  width: 100px;  
+}
+
+.page_butt{
+  display: flex;
+  align-items: center;
+  gap:10px;
+  margin-top:0px;
+  margin-bottom: 5px;
+  .paginationmovement{
+    display: inline-block;
+    border: 1px solid #ff523b;
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    line-height: 40px;
+    cursor: pointer;
+    color: #eeeeee;
+  }
+   .paginationmovement:hover{
+    background-color:  #ff523b;
+    color: #eeeeee;
+  }
+}
+}
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Container */
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #111;
+  line-height: 1.5;
+}
+
+/* Container */
+.prototype {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+/* Left side (images) */
+.content_socks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hell_yeah {
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* Thumbnail row */
+.thumb-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.thumb-row img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border 0.2s;
+}
+.thumb-row img:hover {
+  border: 2px solid #f90;
+}
+
+/* Right side (details) */
+.side_det {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.side_det h1 {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.price {
+  font-size: 1.4rem;
+  color: #b12704;
+  font-weight: 600;
+}
+
+select,
+input[type="number"] {
+  padding: 0.4rem;
+  font-size: 1rem;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  width: 120px;
+}
+
+.btn {
+  background: #ffa41c;
+  color: #111;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:hover {
+  background: #f90;
+}
+
+/* Product Details Section */
+.product-details {
+    margin-top: 30px;  /* Pushes text down */
+    line-height: 1.6;  /* Better spacing between lines */
+    font-size: 14px;
+    color: #333;
+}
+
+.product-details h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px; /* Gap between heading and text */
+}
+
+.product-details p {
+    margin: 0;
+    padding: 0;
+}
+.cartssectionwrapper {
+  margin: 80px auto;
+  max-width: 1080px;
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+.cartssectionwrapper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cartssectionwrapper th {
+  text-align: left;
+  padding: 5px;
+  color: #fff;
+  background-color: #ff523b;
+  font-weight: normal;
+}
+
+.cartssectionwrapper th:last-child {
+  text-align: right;
+}
+
+.cartssectionwrapper td {
+  padding: 10px 5px;
+}
+
+.cartinfo {
+  display: flex;
+  align-items: flex-start; /* align image + text at top */
+}
+
+.cartinfo img {
+  width: 80px;
+  height: 80px;
+  margin-right: 15px;
+}
+
+.cart_info_details_baby {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart_info_details_baby p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.cart_info_details_baby small {
+  color: #555;
+}
+
+.cart_info_details_baby a {
+  color: #ff523b;
+  font-size: 12px;
+  text-decoration: none;
+}
+.cartinfo {
+  display: flex;
+  align-items: center;  /* centers text block with image vertically */
+}
+
+.cartinfo img {
+  width: 80px;
+  height: 80px;
+  margin-right: 15px;
+}
+
+.cart_info_details_baby {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centers inside the block */
+}
+
+.cart_info_details_baby p {
+  margin: 0 0 8px 0;  /* add space below product name */
+  font-weight: bold;
+}
+
+.cart_info_details_baby small {
+  color: #555;
+  margin-bottom: 5px; /* extra space before Remove */
+}
+
+.cart_info_details_baby a {
+  color: #ff523b;
+  font-size: 12px;
+  text-decoration: none;
+}
+.Total_price{
+  display: flex;
+  justify-content: flex-end;
+}
+/* ---------------- RESPONSIVE STYLES ---------------- */
+@media only screen and (max-width: 900px) {
+  /* Navbar stack */
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  /* Hero/header content stack */
+  #headercontent {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  #images {
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+  }
+
+  #images img {
+    max-height: 300px;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 40px;
+    text-align: center;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    padding: 0;
+  }
+
+  /* Featured products: stack instead of row */
+  .prod {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .prod .card {
+    flex: 1 1 100%;
+    max-width: 90%;
+    margin-bottom: 20px;
+  }
+
+  /* Smarty section stack */
+  .Smarty .watc {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Testimonials */
+  .testi .inner {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  /* Companies logos */
+  .companies .inner_comp {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  /* Cart table responsive */
+  .cartssectionwrapper table,
+  .cartssectionwrapper thead,
+  .cartssectionwrapper tbody,
+  .cartssectionwrapper th,
+  .cartssectionwrapper td,
+  .cartssectionwrapper tr {
+    display: block;
+    width: 100%;
+  }
+
+  .cartssectionwrapper tr {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+  }
+
+  .cartssectionwrapper td {
+    text-align: right;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  .cartssectionwrapper td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: bold;
+    text-align: left;
+  }
+
+  /* Total price box stacks below nicely */
+  .Total_price {
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 20px;
+  }
+  .companies .inner_comp {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    align-items: center;
+  }
+
+  .companies .inner_comp img {
+    width: 80%;
+    max-width: 300px;
+  }
+}
+.footer {
+  margin-top: 40px;
+  background: #25282b;
+  color: #fff;
+  padding: 28px 0;
+}
+
+.inner_footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.footer_col h3 {
+  margin: 0 0 10px;
+}
+
+.footer_col p {
+  margin: 0 0 16px;
+}
+
+.img_od {
+  display: flex;
+  justify-content: center; /* centers both images */
+  gap: 16px;               /* space between them */
+}
+
+.store-btn {
+  width: 160px;  /* keep button size smaller */
+  height: auto;
+}
+
+/* Companies logos responsive fix */

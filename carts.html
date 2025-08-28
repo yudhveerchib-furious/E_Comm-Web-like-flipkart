@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Reset / base --- */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Roboto", "Inter", system-ui, -apple-system, "Segoe UI", Arial;
+      color: #222;
+      background: #fff;
+      line-height: 1.35;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Header / navbar (kept simple) */
+    .navbar {
+      padding: 5px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      height:50px;
+      gap:16px;
+      background: #fff;
+    }
+    .navbar a { color: #333; font-size: 14px; }
+
+    /* Main centered content area */
+    .main-wrapper {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    /* Cart Table */
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: none;
+      margin-bottom: 18px;
+    }
+    .cart-table thead th {
+      text-align: left;
+      padding: 12px 18px;
+      background: #ff5746; /* orange header */
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .cart-table tbody td {
+      padding: 18px;
+      vertical-align: middle;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .cartinfo { display:flex; gap:16px; align-items:center; }
+    .cartinfo img {
+      width: 72px;
+      height: 72px;
+      object-fit:cover;
+      border-radius: 4px;
+      border: 1px solid #eee;
+    }
+    .cart_info_details_baby p {
+      margin: 0 0 6px 0;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .cart_info_details_baby small { color: #666; display:block; }
+    .cart_info_details_baby a { display:inline-block; margin-top:8px; color:#ff5746; font-weight:600; }
+
+    input[type="number"] {
+      width: 78px;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      text-align:center;
+      font-size: 14px;
+    }
+
+    /* Totals box: placed under the table but right-aligned inside .main-wrapper */
+    .Total_price {
+      width: 320px;
+      margin-left: auto;          /* push to right */
+      margin-top: 12px;
+      margin-bottom: 36px;
+    }
+    .totals-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .totals-table td {
+      padding: 8px 6px;
+      font-size: 15px;
+    }
+    .totals-table td:first-child { text-align: left; color: #222; }
+    .totals-table td:last-child { text-align: right; font-weight: 600; }
+    .totals-table tr.total-row td:first-child,
+    .totals-table tr.total-row td:last-child {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Footer (kept minimal) */
+    .footer { margin-top: 40px; background: #25282b; color:#fff; padding: 28px 0; }
+    .footer .inner_footer { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Responsive: on small screens make totals full width and stack nicely */
+    @media (max-width: 720px) {
+      .Total_price {
+        width: 100%;
+        margin-left: 0;
+      }
+      .totals-table td { font-size: 14px; }
+      .cartinfo img { width: 60px; height: 60px; }
+    }
+   .footer {
+  margin-top: 40px;
+  background: #25282b;
+  color: #fff;
+  padding: 28px 0;
+}
+
+.inner_footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.footer_col h3 {
+  margin: 0 0 10px;
+}
+
+.footer_col p {
+  margin: 0 0 16px;
+}
+
+.img_od {
+  display: flex;
+  justify-content: center; /* centers both images */
+  gap: 16px;               /* space between them */
+}
+
+.store-btn {
+  width: 160px;  /* keep button size smaller */
+  height: auto;
+}
+
+  </style>
+</head>
+<body>
+  <div class="header" style="background:#fff;">
+    <div id="container">
+      <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="Products.html">Products</a>
+        <a href="">Contacts</a>
+        <a href="">About</a>
+        <a href="">Account</a>
+        <a href="carts.html"><img src="cart-removebg-preview.png" alt="cart" width="30" height="30"></a>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-wrapper">
+    <!-- Cart table -->
+    <div class="cartssectionwrapper">
+      <table class="cart-table" aria-label="Shopping cart">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th style="width:140px;">Quantity</th>
+            <th style="width:150px;">Sub-Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Product 1 -->
+          <tr>
+            <td>
+              <div class="cartinfo">
+                <img src="3_11.jpg" alt="Socks for footballers">
+                <div class="cart_info_details_baby">
+                  <p>Socks For FootBallers</p>
+                  <small>Price: ₹ 500.0</small>
+                  <a href="#"><b>Remove</b></a>
+                </div>
+              </div>
+            </td>
+            <td><input type="number" value="1" min="1" aria-label="Quantity for Socks"></td>
+            <td>₹ 500.0</td>
+          </tr>
+
+          <!-- Product 2 -->
+          <tr>
+            <td>
+              <div class="cartinfo">
+                <img src="7.jpg" alt="NB Runners">
+                <div class="cart_info_details_baby">
+                  <p>NB Runners</p>
+                  <small>Price: ₹ 7000.0</small>
+                  <a href="#"><b>Remove</b></a>
+                </div>
+              </div>
+            </td>
+            <td><input type="number" value="1" min="1" aria-label="Quantity for NB Runners"></td>
+            <td>₹ 7000.0</td>
+          </tr>
+
+          <!-- Product 3 -->
+          <tr>
+            <td>
+              <div class="cartinfo">
+                <img src="dhoni.webp" alt="Dhoni Framed T-Shirt">
+                <div class="cart_info_details_baby">
+                  <p>Dhoni Framed T-Shirt</p>
+                  <small>Price: ₹ 500.0</small>
+                  <a href="#"><b>Remove</b></a>
+                </div>
+              </div>
+            </td>
+            <td><input type="number" value="1" min="1" aria-label="Quantity for Dhoni T-Shirt"></td>
+            <td>₹ 500.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Totals (right aligned under the cart table) -->
+    <div class="Total_price" aria-label="Cart totals">
+      <table class="totals-table">
+        <tr>
+          <td>Sub-total</td>
+          <td>₹ 8000.0</td>
+        </tr>
+        <tr>
+          <td>Tax</td>
+          <td>₹ 200.0</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total</td>
+          <td>₹ 8200.0</td>
+        </tr>
+      </table>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <div class="footer">
+  <div class="inner_footer">
+    <div class="footer_col">
+      <h3>Download Our App</h3>
+      <p>Download App For Android and iOS mobile phone <br>
+         or Contact us at zillagoji8gmail.com</p>
+      <div class="img_od">
+        <img src="apple.jpg" alt="App Store" class="store-btn">
+        <img src="playplay.jpg" alt="Google Play" class="store-btn">
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
